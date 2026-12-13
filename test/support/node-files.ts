@@ -6,6 +6,11 @@ import { kit } from "@oxvm/sdk/wasm";
 import type { FileDescriptor, SyncFiles } from "../../src/host-types.ts";
 
 type LinuxTimestamp = Parameters<SyncFiles["utimes"]>[1];
+type BatchOp = Parameters<SyncFiles["batch"]>[0][number];
+type BatchStep = ReturnType<SyncFiles["batch"]>["results"][number];
+
+/** The host takes at most this many operations in one file batch. */
+const MAX_BATCH_OPS = 64;
 
 export interface UtimesCall {
   readonly path: string;
@@ -113,6 +118,16 @@ export function nodeFiles(root: string | Trees, standard?: Pick<SyncFiles, "read
       positions.set(fd, position + written);
       return written;
     },
+    pread(fd, count, offset) {
+      if (offset < 0n) throw new LinuxError(22);
+      const buffer = Buffer.alloc(count);
+      const read = guard(() => nodeFs.readSync(fd, buffer, 0, count, Number(offset)));
+      return Uint8Array.from(buffer.subarray(0, read));
+    },
+    pwrite(fd, bytes, offset) {
+      if (offset < 0n) throw new LinuxError(22);
+      return guard(() => nodeFs.writeSync(fd, bytes, 0, bytes.length, Number(offset)));
+    },
     writeAll(fd, bytes) {
       if (fd <= 2 && standard !== undefined) { standard.writeAll(fd, bytes); return; }
       let offset = 0;
@@ -163,6 +178,42 @@ export function nodeFiles(root: string | Trees, standard?: Pick<SyncFiles, "read
     },
     writeFile(path, bytes) { guard(() => { nodeFs.writeFileSync(real(text(path)), bytes); }); },
     fsync() { /* nothing to flush on the test machine */ },
+    fdatasync(fd) { guard(() => { nodeFs.fdatasyncSync(fd); }); },
+    batch(ops) {
+      // The host refuses a malformed batch before running any of it: an empty or oversized one, or a barrier that is not last.
+      if (ops.length === 0 || ops.length > MAX_BATCH_OPS) throw new RangeError(`A file batch takes 1 to ${String(MAX_BATCH_OPS)} operations`);
+      ops.forEach((op, index) => {
+        if ((op.kind === "fsync" || op.kind === "fdatasync") && index + 1 !== ops.length) throw new RangeError(`${op.kind} is only allowed as the final operation of a file batch`);
+      });
+      const step = (op: BatchOp): BatchStep => {
+        switch (op.kind) {
+          case "open": return { kind: "open", fd: files.open(op.path, op.flags, op.mode) };
+          case "close": files.close(op.fd); return { kind: "close" };
+          case "pread": return { kind: "pread", bytes: files.pread(op.fd, op.count, op.offset) };
+          case "pwrite": return { kind: "pwrite", written: files.pwrite(op.fd, op.bytes, op.offset) };
+          case "fstat": return { kind: "fstat", stat: files.fstat(op.fd) };
+          case "lstat": return { kind: "lstat", stat: files.lstat(op.path) };
+          case "ftruncate": files.ftruncate(op.fd, op.length); return { kind: "ftruncate" };
+          case "fdatasync": files.fdatasync(op.fd); return { kind: "fdatasync" };
+          case "fsync": files.fsync(op.fd); return { kind: "fsync" };
+          default: {
+            const exhaustive: never = op;
+            throw new RangeError(`Unknown file batch operation ${String(exhaustive)}`);
+          }
+        }
+      };
+      // Operations run in order; the first that fails with an errno stops the batch, and the steps before it stand.
+      const results: BatchStep[] = [];
+      for (const [index, op] of ops.entries()) {
+        try {
+          results.push(step(op));
+        } catch (error: unknown) {
+          if (error instanceof LinuxError) return { results, error: { index, errno: error.errno } };
+          throw error;
+        }
+      }
+      return { results };
+    },
     dup() { throw new LinuxError(38); },
     pipe() { throw new LinuxError(38); },
   };
