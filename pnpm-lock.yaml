@@ -12,11 +12,11 @@ importers:
         specifier: 10.0.1
         version: 10.0.1(eslint@10.7.0)
       '@oxvm/cli':
-        specifier: 0.0.45
-        version: 0.0.45
+        specifier: 0.0.46
+        version: 0.0.46
       '@oxvm/sdk':
-        specifier: 0.0.45
-        version: 0.0.45
+        specifier: 0.0.46
+        version: 0.0.46
       '@types/emscripten':
         specifier: 1.41.6
         version: 1.41.6
@@ -494,13 +494,13 @@ packages:
     resolution: {integrity: sha512-XlOlEbQcE9fmuXxrVTXCTlG2nlRXa9Rj3rr5Ue/+tX+nmkgbX720YHh0VR3hBF9xDvwnb8D2shVGOwNx+ulArw==}
     engines: {node: '>= 20.19.0'}
 
-  '@oxvm/cli@0.0.45':
-    resolution: {integrity: sha512-onnLMzdwXwBIhbDem331Wr0EZKWiA6ga/M+ykN8Mg3RDgGoOnJbFETwb8esHxYrb2tOlKHFp7QXXv1BiKnQHyA==}
+  '@oxvm/cli@0.0.46':
+    resolution: {integrity: sha512-JR9/1wNd7vF+pciwoI8p5ALin75tFSc9cOIQj/S7VfD9e1VJBVU9yENP2eR5aZTAkofNzk6AKs4sGMt1Rpr7Gw==}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@oxvm/sdk@0.0.45':
-    resolution: {integrity: sha512-Kb8Bo6kXXb8jKWWgPCKIP7m/jfsJPmKepGyHIVFy8FnDFw3aTjbhHKJLz/+82ZYFmYGFXFTbSJz2e2STz+MFPw==}
+  '@oxvm/sdk@0.0.46':
+    resolution: {integrity: sha512-4iKaUCRZvIxS0Nt5FIVYg+dhL8Qt7gqBpJBtOTzCbMNJqVdLvIBfyTjhzE0kVaBGShSzq8vSU6ymmUxbelprgw==}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
@@ -649,8 +649,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@sqlite.org/sqlite-wasm@3.55.0-build1':
+    resolution: {integrity: sha512-2ajHNbyUy2uYQRSRJzHOV/AofeV2Cf0EuXg/3oCvlvJa7QXurx2BEn5YiDsCpnUcilXbtc178Tf5um1ZpYZ5BA==}
+    engines: {node: '>=22'}
+
   '@swc/wasm-web@1.16.18':
     resolution: {integrity: sha512-oi8tvn0Pt3r0KTKxQZ3OCcJuh11yeCBxCBW6TeMbQtwihzqxm+rzyv7bxTgPa/Hq2ErhPHckrlKEMFTpLwHYUQ==}
+
+  '@tootallnate/zstd-wasm@0.1.0':
+    resolution: {integrity: sha512-cIJiBKLTWjIONc2KDlQg9YjBxg99eXLmseWZumZibDb+TAZxWH4btuu4mK4XpNlCAXlkuZsQjebYfIypriDgLw==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -802,6 +809,10 @@ packages:
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
     engines: {node: 20 || >=22}
+
+  brotli-wasm@3.0.1:
+    resolution: {integrity: sha512-U3K72/JAi3jITpdhZBqzSUq+DUY697tLxOuFXB+FpAE/Ug+5C3VZrv4uA674EUZHxNAuQ9wETXNqQkxZD6oL4A==}
+    engines: {node: '>=v18.0.0'}
 
   buffer@6.0.3:
     resolution: {integrity: sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==}
@@ -1752,13 +1763,13 @@ snapshots:
 
   '@noble/hashes@2.0.1': {}
 
-  '@oxvm/cli@0.0.45':
+  '@oxvm/cli@0.0.46':
     dependencies:
-      '@oxvm/sdk': 0.0.45
+      '@oxvm/sdk': 0.0.46
     transitivePeerDependencies:
       - supports-color
 
-  '@oxvm/sdk@0.0.45':
+  '@oxvm/sdk@0.0.46':
     dependencies:
       '@babel/generator': 7.29.7
       '@babel/parser': 7.29.7
@@ -1770,8 +1781,11 @@ snapshots:
       '@noble/curves': 2.0.1
       '@noble/hashes': 2.0.1
       '@pkgjs/parseargs': 0.11.0
+      '@sqlite.org/sqlite-wasm': 3.55.0-build1
       '@swc/wasm-web': 1.16.18
+      '@tootallnate/zstd-wasm': 0.1.0
       assert: 2.1.0
+      brotli-wasm: 3.0.1
       buffer: 6.0.3
       cjs-module-lexer: 2.2.1
       esbuild: 0.25.12
@@ -1867,7 +1881,11 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.67.2':
     optional: true
 
+  '@sqlite.org/sqlite-wasm@3.55.0-build1': {}
+
   '@swc/wasm-web@1.16.18': {}
+
+  '@tootallnate/zstd-wasm@0.1.0': {}
 
   '@types/chai@5.2.3':
     dependencies:
@@ -2063,6 +2081,8 @@ snapshots:
   brace-expansion@5.0.12:
     dependencies:
       balanced-match: 4.0.4
+
+  brotli-wasm@3.0.1: {}
 
   buffer@6.0.3:
     dependencies:
