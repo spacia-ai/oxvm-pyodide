@@ -12,11 +12,11 @@ importers:
         specifier: 10.0.1
         version: 10.0.1(eslint@10.7.0)
       '@oxvm/cli':
-        specifier: 0.0.46
-        version: 0.0.46
+        specifier: 0.0.47
+        version: 0.0.47
       '@oxvm/sdk':
-        specifier: 0.0.46
-        version: 0.0.46
+        specifier: 0.0.47
+        version: 0.0.47
       '@types/emscripten':
         specifier: 1.41.6
         version: 1.41.6
@@ -494,13 +494,13 @@ packages:
     resolution: {integrity: sha512-XlOlEbQcE9fmuXxrVTXCTlG2nlRXa9Rj3rr5Ue/+tX+nmkgbX720YHh0VR3hBF9xDvwnb8D2shVGOwNx+ulArw==}
     engines: {node: '>= 20.19.0'}
 
-  '@oxvm/cli@0.0.46':
-    resolution: {integrity: sha512-JR9/1wNd7vF+pciwoI8p5ALin75tFSc9cOIQj/S7VfD9e1VJBVU9yENP2eR5aZTAkofNzk6AKs4sGMt1Rpr7Gw==}
+  '@oxvm/cli@0.0.47':
+    resolution: {integrity: sha512-6JUmUhHMzwUem7zqEfv+WM9Rm4cxPawQR1ABWf7iiIlRDaCcTkrOECZHLHVg8w5/ZOsDbBHQ8XY/J3dwYJVhVw==}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@oxvm/sdk@0.0.46':
-    resolution: {integrity: sha512-4iKaUCRZvIxS0Nt5FIVYg+dhL8Qt7gqBpJBtOTzCbMNJqVdLvIBfyTjhzE0kVaBGShSzq8vSU6ymmUxbelprgw==}
+  '@oxvm/sdk@0.0.47':
+    resolution: {integrity: sha512-KEmGrcMSN2/s1+RDhsOxJuABHIiCRnRjcCp0dlDtkhWfEgr3yUIreDOsZoEuJz+WrmHWBgBpvGP92hTmL37KTg==}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
@@ -1763,13 +1763,13 @@ snapshots:
 
   '@noble/hashes@2.0.1': {}
 
-  '@oxvm/cli@0.0.46':
+  '@oxvm/cli@0.0.47':
     dependencies:
-      '@oxvm/sdk': 0.0.46
+      '@oxvm/sdk': 0.0.47
     transitivePeerDependencies:
       - supports-color
 
-  '@oxvm/sdk@0.0.46':
+  '@oxvm/sdk@0.0.47':
     dependencies:
       '@babel/generator': 7.29.7
       '@babel/parser': 7.29.7

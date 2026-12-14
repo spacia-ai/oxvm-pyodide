@@ -1,5 +1,5 @@
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@oxvm/cli@0.0.46'
-  - '@oxvm/sdk@0.0.46'
+  - '@oxvm/cli@0.0.47'
+  - '@oxvm/sdk@0.0.47'
